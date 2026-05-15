@@ -46,6 +46,7 @@ fun Splash(navController: NavHostController, apiService: ApiService, context: Co
   var response by remember { mutableStateOf<StatusResponse?>(null) }
   val scope = rememberCoroutineScope()
   LaunchedEffect(Unit) {
+    apiService.u()
     delay(500)
     loading = true
     response = apiService.getStatus()
